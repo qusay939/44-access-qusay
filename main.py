@@ -1,6 +1,5 @@
 
 #!/usr/bin/env python3
-import time
 import requests
 
 # 44numbers
@@ -13,18 +12,8 @@ PASSWORD = "qusay@gmail.com"
 BOT_TOKEN = "9113029947:AAH1UMes_TWwsRGwiCC4ilqeKtkmdGEmnRU"
 CHAT_ID = "-5413245863"
 
-# Telegram proxies
-PROXY_AUTH = "zlscvxxz:xo40uv3d9r0x"
-PROXIES = [
-    "45.38.107.97:6014",
-    "198.46.161.42:5092",
-    "38.154.185.97:6370",
-    "64.137.10.153:5803",
-]
-
 TOP = 150
 OUT_FILE = "top_apps.txt"
-EVERY_MINUTES = 5
 
 # Excluded applications
 EXCLUDED = {
@@ -438,40 +427,28 @@ def fetch_top():
 def telegram(method, **data):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/{method}"
 
-    for address in PROXIES:
-        proxy = f"socks5h://{PROXY_AUTH}@{address}"
+    response = requests.post(
+        url,
+        json=data,
+        timeout=30
+    )
 
-        try:
-            response = requests.post(
-                url,
-                json=data,
-                proxies={"https": proxy},
-                timeout=30
-            )
+    if not response.ok:
+        raise RuntimeError(
+            f"Telegram HTTP {response.status_code}: {response.text[:500]}"
+        )
 
-            if not response.ok:
-                print(f"[{address}] HTTP: {response.status_code}")
-                print(f"Response: {response.text[:500]}")
-                continue
+    try:
+        reply = response.json()
+    except ValueError:
+        raise RuntimeError("Telegram returned invalid JSON")
 
-            try:
-                reply = response.json()
-            except ValueError:
-                print(f"[{address}] Invalid JSON")
-                continue
+    if not reply.get("ok"):
+        raise RuntimeError(
+            f"Telegram {method} failed: {reply.get('description')}"
+        )
 
-        except requests.RequestException as e:
-            print(f"[{address}] Connection error: {type(e).__name__}")
-            continue
-
-        if not reply.get("ok"):
-            raise RuntimeError(
-                f"Telegram {method} failed: {reply.get('description')}"
-            )
-
-        return reply["result"]
-
-    raise RuntimeError("Telegram failed on all proxies")
+    return reply["result"]
 
 
 def find_chat_id():
