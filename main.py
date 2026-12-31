@@ -410,18 +410,19 @@ def fetch_top():
 
     apps = r.json()["apps"]
 
-    active = [
+    # استبعاد التطبيقات حسب القائمة فقط، بدون شرط النشاط
+    filtered = [
         a for a in apps
-        if a[3] > 0
-        and a[1].strip().casefold() not in EXCLUDED
+        if a[1].strip().casefold() not in EXCLUDED
     ]
 
-    active.sort(
+    # ترتيب تنازلي حسب نشاط آخر دقيقة ثم إجمالي اليوم
+    filtered.sort(
         key=lambda a: (a[3], a[2]),
         reverse=True
     )
 
-    return active[:TOP]
+    return filtered[:TOP]
 
 
 def telegram(method, **data):
