@@ -1,14 +1,10 @@
 tiktok
 whatsapp
 apple
-Qsms
 Weex
 MyDisney
-United States - OnNet (1240348XXXX)
-NXCOMM
 OnlyBets
 betPawa
-United Kingdom - Mobile - Others (44787307XXXX)
 Edenred
 Klarna
 ONLYFANS
@@ -20,16 +16,9 @@ GoFundMe
 Lark
 SMSAUTH
 AliSMS
-Sinch
-Verify
-Info
 GRINDR
-SinchVerify
 WELTRADE
 iATSMS
-TWVerify
-AUTHMSG
-United Kingdom - Mobile - Vodafone (44778620XXXX)
 Tencent
 facebook
 uber
@@ -42,7 +31,6 @@ InteractiveBrokers
 PWC
 Athena
 POKERDOM
-ONSLVE
 Msport
 MegaSpin
 SpinClub
@@ -215,7 +203,6 @@ mocamoca
 yandexgo
 twitch
 paypal
-byteplus
 pinduoduo
 grab
 msverify
@@ -235,13 +222,11 @@ capcut
 emirates
 pegasus
 imo
-infosms
 lazada
 sporty
 netflix
 dola
 bwsms
-twilio
 shopeepay
 truecaller
 foodpanda
