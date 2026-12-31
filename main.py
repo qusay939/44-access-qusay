@@ -63,11 +63,14 @@ def fetch_top():
 
     apps = r.json()["apps"]
 
+    # استبعاد التطبيقات غير النشطة والتطبيقات الموجودة في القائمة
     filtered = [
         a for a in apps
-        if a[1].strip().casefold() not in excluded
+        if a[3] > 0
+        and a[1].strip().casefold() not in excluded
     ]
 
+    # ترتيب حسب نشاط آخر دقيقة ثم إجمالي اليوم
     filtered.sort(
         key=lambda a: (a[3], a[2]),
         reverse=True
