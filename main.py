@@ -14,367 +14,20 @@ CHAT_ID = "-5413245863"
 
 TOP = 150
 OUT_FILE = "top_apps.txt"
+EXCLUDED_FILE = "excludedCLRs.txt"
 
-# Excluded applications
-EXCLUDED = {
-    name.strip().casefold()
-    for name in """
-tiktok
-whatsapp
-apple
-Qsms
-Weex
-MyDisney
-United States - OnNet (1240348XXXX)
-NXCOMM
-OnlyBets
-betPawa
-United Kingdom - Mobile - Others (44787307XXXX)
-Edenred
-Klarna
-ONLYFANS
-SIBWELLNESS
-Payoneer
-WorldFirst
-Ourbit
-GoFundMe
-Lark
-SMSAUTH
-AliSMS
-Sinch
-Verify
-Info
-GRINDR
-SinchVerify
-WELTRADE
-iATSMS
-TWVerify
-AUTHMSG
-United Kingdom - Mobile - Vodafone (44778620XXXX)
-Tencent
-facebook
-uber
-Fastoo
-DSH
-Fjord Line
-D&G
-PZePUAP
-InteractiveBrokers
-PWC
-Athena
-POKERDOM
-ONSLVE
-Msport
-MegaSpin
-SpinClub
-BONUSVIP
-BIGWINS
-EKEK
-Microsoft
-Prof01
-WAVE
-Shell Go
-PUCBR
-LUCKYWIN
-VIPtipp1
-RhineClub
-IronLoop
-GoldJack
-DEI
-OFBANK
-Banque Misr
-PGUVERCINI
-XING
-Vexo
-Fantrie
-Wheat
-Yandex.Taxi
-shein
-SUN LIFE PH
-ABM-TV RL
-Parimatch
-WowVip
-Royal
-ZARAONLINE
-AUTOPILOT
-SmartLife
-WesternU
-Simsinos
-TAOVIP
-IVI
-Paysera
-DE ALG
-Finfrog
-Junkbuster
-iara
-N1 Casino
-Blizzard
-iTwnty4
-OpenTable
-WELCOME
-Netease
-BFM
-Tiger
-fugufeng
-CAMPER
-Jooble
-Jugabet
-Sunday
-Fuse Energy
-CASHXPRESS
-KuraimiBnk
-Lusha
-CIB
-EasyPark
-RollCasino
-Xooloo
-Lalamove
-DUOSEC
-Jaco
-RedotPay
-Getaround
-ACS Courier
-ALMA
-Advanzia
-AnnoAnno
-PROFESOR
-Mostbet
-viber
-yango
-HSBC
-1xbet
-Samsung
-ShopBack
-MAILCHIMP
-Faberlic
-Wildberries
-VK.COM
-Megoogoo
-Douyin
-EZVIZ
-Intent
-THY OTP
-SLEEPER
-TK OTP
-ParkMobile
-AEROFLOT
-DBS Bank
-Yandex.Eda
-Duolingo
-Docusign
-Vinted
-RAZER
-UPSPkgInfo
-Agoda
-MailRu
-AnswerCoUk
-ArabBank
-Wise
-SKRILL
-LDM
-jolgo.kg
-bn.by
-BoostWin
-TravelInfo
-Maxim
-Lenovo
-OZON.ru
-SumSub
-TKTMASTER
-Garmin
-Uphold EP
-VERCEL
-GRAVIRA
-METAOTP
-Yahoo
-Yandex.Arm
-CANBNK
-Alibaba
-Keeta
-SUPERPROF
-Air France
-Vantage
-FWD LIFE PH
-Steam
-SKILLZ
-KrisFlyer
-NewPort
-VFS
-SBIBNK
-TK INFO
-Etsy
-Coinbase
-Herbalife
-nlstar.com
-FedEx
-OLX
-SINSAY
-Airlink
-CloudOTP
-FARFETCH
-AvaTrade
-huawei
-1win
-kakaotalk
-temu
-yandex
-galaxy
-max
-melbet
-amex
-discord
-tinder
-gochat
-indrive
-transfast
-google
-ding
-chatgpt
-wechat
-amazon
-mocamoca
-yandexgo
-twitch
-paypal
-byteplus
-pinduoduo
-grab
-msverify
-snapchat
-telegram
-airbnb
-binance
-bolt
-alipay
-doctolib
-tiktok ads
-pin-up
-maribank
-shopee
-spaylaterph
-capcut
-emirates
-pegasus
-imo
-infosms
-lazada
-sporty
-netflix
-dola
-bwsms
-twilio
-shopeepay
-truecaller
-foodpanda
-yallaludo
-bumble
-openai
-pinterest
-xiaomi
-ebay
-datech
-tranglo
-glovo
-xapp
-didi
-smsung
-nekohealth
-spaylater
-atome
-paripesa
-signal
-linebet
-bereal
-pinco
-ajetinfo
-bybit
-honor
-monopolygo
-revolut
-botim
-bigo
-fedbnk
-badoo
-pubgm
-rednote
-xbet.com
-stripelink
-jia
-autodesk
-bitget
-stripe
-dhl
-bet
-betwinner
-spinjam
-okx
-adobe
-qtrairways
-sendwave
-visa
-hcloud
-foodpandamm
-koronapay
-transfergo
-mexc
-remitly
-booking
-greengsm
-ubereatsbd
-win.team
-t-bank
-disneyplus
-megapari
-plntyoffish
-okta
-fortuna
-heetch
-tcellwifi
-wix
-casino&you
-airfrance
-bingx
-exness
-tkinfo
-wolt
-instagram
-talabat
-bip
-paripulse
-oppo
-samsungmm
-xcasino
-alrajhibank
-supercell
-mastercard
-tbauth
-claude
-linkedin
-pinsms
-monopoly go
-ajet info
-neko health
-x app
-22bet
-1xbet.com
-1win.team
-Green GSM
-1A-TRAVEL
-WHATNOT
-SMS
-TANGO
-Omnisend
-Luckin MY
-SPOTIFY
-Bizbet
-SLACK
-QTR Airways
-""".splitlines()
-    if name.strip()
-}
+
+def load_excluded():
+    with open(EXCLUDED_FILE, "r", encoding="utf-8") as f:
+        return {
+            line.strip().casefold()
+            for line in f
+            if line.strip()
+        }
 
 
 def fetch_top():
+    excluded = load_excluded()
     session = requests.Session()
 
     session.headers["User-Agent"] = (
@@ -410,13 +63,11 @@ def fetch_top():
 
     apps = r.json()["apps"]
 
-    # استبعاد التطبيقات حسب القائمة فقط، بدون شرط النشاط
     filtered = [
         a for a in apps
-        if a[1].strip().casefold() not in EXCLUDED
+        if a[1].strip().casefold() not in excluded
     ]
 
-    # ترتيب تنازلي حسب نشاط آخر دقيقة ثم إجمالي اليوم
     filtered.sort(
         key=lambda a: (a[3], a[2]),
         reverse=True
@@ -486,9 +137,11 @@ def main():
         RuntimeError,
         ValueError,
         KeyError,
-        IndexError
+        IndexError,
+        FileNotFoundError
     ) as e:
         print(f"Error: {e}")
+        raise
 
 
 if __name__ == "__main__":
